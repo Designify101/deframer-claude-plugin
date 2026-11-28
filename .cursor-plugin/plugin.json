@@ -1,0 +1,11 @@
+{
+  "name": "deframer",
+  "version": "2.1.0",
+  "description": "Convert a published Framer site into a TypeScript project (Next.js, TanStack Start, Astro, React Router, Vite, Nuxt) or static HTML with Deframer.",
+  "author": { "name": "Deframer" },
+  "homepage": "https://deframer.co",
+  "repository": "https://github.com/Designify101/deframer-claude-plugin",
+  "license": "MIT",
+  "keywords": ["framer", "nextjs", "astro", "tanstack-start", "react-router", "vite", "nuxt", "static-html", "typescript", "website-export", "migration"],
+  "logo": "assets/icon.png"
+}

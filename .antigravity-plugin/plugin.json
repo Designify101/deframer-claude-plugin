@@ -1,0 +1,18 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "deframer",
+  "displayName": "Deframer",
+  "version": "2.1.0",
+  "description": "Convert a published Framer site into a TypeScript project (Next.js, TanStack Start, Astro, React Router, Vite, Nuxt) or static HTML with Deframer.",
+  "logo": "assets/icon.png",
+  "author": { "name": "Deframer", "url": "https://deframer.co" },
+  "homepage": "https://deframer.co",
+  "license": "MIT",
+  "keywords": ["nextjs", "astro", "tanstack-start", "react-router", "nuxt", "website-export", "migration"],
+  "repository": "https://github.com/Designify101/deframer-claude-plugin",
+  "suggestedPrompts": [
+    "Convert my Framer site https://example.framer.website to Next.js",
+    "Export this Framer site to Astro and add it to my repo",
+    "Check whether my Framer site can be converted to code"
+  ]
+}

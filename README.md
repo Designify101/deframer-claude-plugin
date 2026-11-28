@@ -1,4 +1,4 @@
-# Deframer for Claude Code
+# Deframer: Framer sites to code, in your AI coding agent
 
 Turn a published Framer site you own into a TypeScript project, without leaving Claude Code. Ask
 "convert my Framer site to Next.js" and Claude checks the site, converts it with Deframer
@@ -21,6 +21,24 @@ connection. Then ask Claude, or use the commands:
 
 - `/deframer:convert <site-url> [next|start|astro|react-router|vite|nuxt|html] [cdn|project]`
 - `/deframer:download [zip-path] [folder]` unzips a project you downloaded from deframer.co.
+
+## Other agents
+
+The same repository works as a plugin in several agents. Every one connects to the same remote MCP
+server, `https://deframer.co/mcp` (Streamable HTTP, OAuth sign-in on deframer.co, no API key).
+
+- **Cursor**: install Deframer from the Cursor Marketplace, or add the server in Settings → MCP
+  (`.cursor-plugin/plugin.json`, `mcp.json`).
+- **Google Antigravity**: `agy plugin install` from this repository (`.antigravity-plugin/plugin.json`,
+  `mcp_config.json`).
+- **Any agent with skills** (Claude Code, Codex, Cursor, Gemini, Amp, OpenCode and others):
+  `npx skills add Designify101/deframer-claude-plugin`, then connect the MCP server.
+- **VS Code, Windsurf, Zed, JetBrains, Kiro, Gemini, Manus, Perplexity**: add
+  `https://deframer.co/mcp` as a remote MCP server. Setup guides: https://deframer.co/docs
+- **MCP registry**: listed as `co.deframer/deframer` in the official MCP registry (`server.json`).
+
+Tools: `check_site`, `start_conversion`, `get_conversion`, `list_conversions`, `restart_preview`,
+`verify_site`, `get_account`, `get_pricing`.
 
 ## Credits and payment
 
