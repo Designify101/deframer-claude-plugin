@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "deframer",
   "displayName": "Deframer",
-  "version": "2.5.1",
+  "version": "2.5.4",
   "description": "Find original Framer Marketplace templates, convert Framer sites to code, or open the Framer to Framer beta for an editable project.",
   "logo": "assets/icon.png",
   "author": { "name": "Deframer", "url": "https://deframer.co" },
