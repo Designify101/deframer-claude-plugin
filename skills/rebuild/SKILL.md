@@ -1,22 +1,14 @@
 ---
 name: rebuild
-description: Open the Framer to Framer beta for an editable copy of a published site
-argument-hint: "[published-url]"
+description: Prepare the Framer to Framer beta for an editable Framer copy or private Remix link.
 ---
 
-Follow the deframer skill for an editable Framer project. Use $0 only if it is a published URL.
+# Prepare a dashboard handoff
 
-For an explicit request to rebuild without a URL, call the tool with `{}`.
-For template recommendations, use `find_framer_templates` instead.
+Only for an explicit editable project request, use read-only prepare_framer_rebuild through the configured Deframer MCP server. It prepares the handoff locally and spends no credits.
 
-- Use only public Framer sites the user owns or has permission to rebuild. A published URL
-  (framer.website, framer.app or custom domain) is the live site. A `framer.com/projects/…`
-  link is for code conversion or verification. Never send it as a rebuild source.
-- Call read-only `prepare_framer_rebuild` with only `url` for a published address, or `{}`
-  without one. If given only a project link, explain where to paste the published URL.
-  Skip the code workflow. If unavailable, use https://deframer.co/dashboard/transfer directly.
-- Share `dashboardUrl` and summarize `nextStep`. The user enters or checks the published URL,
-  reviews the quote and starts the rebuild on Deframer. They retrieve the private Remix link
-  there when ready. Optional `source` is input context, never proof of a started job.
-  Ignore `claimUrl`. Never claim credits or start, poll or promise a rebuild in chat.
-  Stop here. A rebuild cannot recover unpublished edits or history.
+Use only a public, published Framer site the user owns or has permission to rebuild. Never submit project links, protected sites, Marketplace listings or creator previews. Never ask for passwords. If no published address is supplied, omit it.
+
+Share the returned dashboard destination and summarize the next step. The user checks the published site and quote, starts the rebuild and retrieves the private Remix link there. Unpublished edits and history are unavailable.
+
+Stop after the handoff. Never claim credits, convert code, start or poll a rebuild, or imply a job has begun.

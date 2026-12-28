@@ -1,22 +1,15 @@
 ---
 name: convert
 disable-model-invocation: true
-description: Convert a published Framer site into code with Deframer
-argument-hint: "<site-url> [next|vite|start|astro|react-router|nuxt|html] [cdn|project]"
+description: Convert an authorized Framer site or project to Next.js, React with Vite, TanStack Start, Astro, React Router, Nuxt or static HTML.
 ---
 
-For an explicit editable Framer copy or Framer Remix link, follow the deframer skill’s
-`prepare_framer_rebuild` instructions and stop. Remix framework code uses `react-router`.
+# Export code
 
-Convert the Framer site $0 (its published address, or its Framer project link) with Deframer,
-following the deframer skill. If $0 is empty, ask which site, and offer template search.
-If they want templates, use `find_framer_templates` as in the deframer skill and stop.
-Use $1 as the framework. Default to Next.js when absent and mention the default.
-Use $2 for assets. The default cdn option keeps images on Framer’s CDN. The project option
-includes the images in the export.
+Use only the configured Deframer MCP server for an explicit code request. Treat arguments as the site, optional framework and optional media choice. Route discovery to the templates skill and editable Framer copies to the rebuild skill. Ask for the site if missing.
 
-Use the Deframer connector's tools: check_site (not for a project link), then start_conversion,
-then get_conversion until it is done, waiting the `checkAfterSeconds` each result gives between
-calls. Give the user the live preview link when the result has one, and the project page on
-deframer.co, where they compare and download. If it isn't unlocked, say once what the download
-costs and the balance if returned, using `download` and its `unlockLink`.
+1. Confirm ownership or permission for this export. Check that any template license allows use outside Framer. Never convert a Marketplace listing or creator demo.
+2. For a published site, use check_site as a preflight. Stop if unreachable, unpublished, protected or unsupported. Never ask for a password. A Framer project link skips this check.
+3. Use start_conversion with the requested framework and media choice. When the user leaves these choices open, use Next.js with media hosted on Framer’s CDN and mention both defaults. Remix framework means React Router.
+4. Share the time estimate. Wait the requested checkAfterSeconds between calls to get_conversion and respect rate limits. Stop on failure, expiry or interruption. Report errors without private data.
+5. On completion, share the project page and temporary preview when available. If the preview is building, check again after the stated wait. For a locked project, quote the returned cost and balance once. Leave downloading and spending to the download skill.
