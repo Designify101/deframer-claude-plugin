@@ -4,7 +4,7 @@ Turn a published Framer site you own into a TypeScript project from a conversati
 "convert my Framer site to Next.js" (or "help me move off Framer") and Claude checks the site,
 converts it with Deframer (deframer.co) and follows the conversion, then gives you a live preview
 and the project page, where you compare it with the original and download it. In Claude Code,
-You can also ask Claude to set up the download in a new folder.
+you can also ask Claude to set up the download in a new folder.
 
 Frameworks: Next.js, React (Vite), TanStack Start, Astro, React Router and Nuxt, or Static HTML
 (the built pages, ready to upload). Assets can stay on Framer's CDN or be downloaded into the
@@ -52,24 +52,6 @@ The plugin adds Deframer's MCP server (`https://deframer.co/mcp`). The first tim
 - `/deframer:download [job-id-or-zip-path] [folder]` gets your download and can help you
   set it up in a new folder.
 
-## Other agents
-
-The same repository works as a plugin in several agents. Every one connects to the same remote MCP
-server, `https://deframer.co/mcp` (Streamable HTTP, OAuth sign-in on deframer.co, no API key).
-
-- **Cursor**: install Deframer from the Cursor Marketplace, or add the server in Settings → MCP
-  (`.cursor-plugin/plugin.json`, `mcp.json`).
-- **Google Antigravity**: `agy plugin install` from this repository (`.antigravity-plugin/plugin.json`,
-  `mcp_config.json`).
-- **Any agent with skills** (Claude Code, Codex, Cursor, Gemini, Amp, OpenCode and others):
-  `npx skills add Designify101/deframer-claude-plugin`, then connect the MCP server.
-- **VS Code, Windsurf, Zed, JetBrains, Kiro, Gemini, Manus, Perplexity**: add
-  `https://deframer.co/mcp` as a remote MCP server. Setup guides: https://deframer.co/docs
-- **MCP registry**: listed as `co.deframer/deframer` in the official MCP registry (`server.json`).
-
-Tools: `find_framer_templates`, `prepare_framer_rebuild`, `download_project`, `open_converter`, `check_site`, `start_conversion`, `get_conversion`, `list_conversions`, `restart_preview`,
-`verify_site`, `get_account`, `get_pricing`.
-
 ## Credits and payment
 
 Converting and previewing are free. Buy credits only on deframer.co. With `download` access,
@@ -79,8 +61,7 @@ downloads use the project link or ownership tag. Direct downloads require permis
 
 ## Privacy
 
-The plugin sends deframer.co the template searches, URLs and project links you provide for these workflows. Sign-in is OAuth: no password or token
-goes through the chat, and the plugin stores nothing itself.
+The plugin sends deframer.co the template searches, URLs and project links you provide for these workflows. Sign in with OAuth on Deframer. Keep passwords and tokens out of chat.
 Privacy policy: https://deframer.co/privacy · Terms: https://deframer.co/terms · Support:
 https://deframer.co/contact
 
