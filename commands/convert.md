@@ -1,14 +1,19 @@
 ---
-description: Convert a published Framer site into a TypeScript project with Deframer
-argument-hint: "<site-url> [next|start|astro|react-router|vite|nuxt|html] [cdn|project]"
+description: Convert a published Framer site into code with Deframer
+argument-hint: "<site-url> [next|vite|start|astro|react-router|nuxt|html] [cdn|project]"
 ---
 
-Convert the published Framer site $0 with Deframer, following the deframer skill.
-Framework: $1 (ask if empty; default next). Assets: $2 (ask if empty; cdn keeps images on Framer's
-CDN, project puts them in the project).
+For an explicit editable Framer copy or Framer Remix link, follow the deframer skill’s
+`prepare_framer_rebuild` instructions and stop. Remix framework code uses `react-router`.
 
-Use the Deframer MCP tools: check_site, then start_conversion, then get_conversion until it is done,
-waiting the `checkAfterSeconds` each result gives between calls (6 seconds once the usual time has
-passed). Give the user the live preview link when the result has one, and the project page on
-deframer.co, where they compare, unlock and download. If it isn't unlocked, say once what the
-download costs, from the result's `cost` line.
+Convert the Framer site $0 (its published address, or its Framer project link) with Deframer,
+following the deframer skill. If $0 is empty, ask which site, and offer template search.
+If they want templates, use `find_framer_templates` as in the deframer skill and stop.
+Framework: $1 (empty: Next.js, the default; say so and offer the others after). Assets: $2 (empty:
+cdn, images stay on Framer's CDN; project puts them in the project).
+
+Use the Deframer connector's tools: check_site (not for a project link), then start_conversion,
+then get_conversion until it is done, waiting the `checkAfterSeconds` each result gives between
+calls. Give the user the live preview link when the result has one, and the project page on
+deframer.co, where they compare and download. If it isn't unlocked, say once what the download
+costs and the balance if returned, using `download` and its `unlockLink`.

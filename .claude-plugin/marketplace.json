@@ -4,23 +4,26 @@
     "name": "Deframer",
     "url": "https://deframer.co"
   },
-  "description": "Deframer's plugin: convert a published Framer site you own into a TypeScript code project.",
+  "description": "Find original Framer Marketplace templates, convert Framer sites to code, or open the Framer to Framer beta for an editable project.",
   "plugins": [
     {
       "name": "deframer",
       "source": "./",
-      "description": "Convert a published Framer site you own into Next.js, TanStack Start, Astro, React Router, Vite, Nuxt or static HTML, then bring the project into your repository.",
+      "description": "Find original Framer Marketplace templates, convert Framer sites to code, or open the Framer to Framer beta for an editable project.",
       "category": "development",
       "tags": [
         "nextjs",
+        "vite",
         "astro",
         "tanstack-start",
         "react-router",
         "nuxt",
+        "static-html",
         "typescript",
-        "migration"
+        "framer-templates",
+        "framer-to-framer"
       ],
-      "version": "2.1.0"
+      "version": "2.5.0"
     }
   ]
 }

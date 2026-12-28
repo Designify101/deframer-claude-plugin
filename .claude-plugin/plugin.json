@@ -1,8 +1,8 @@
 {
   "name": "deframer",
   "displayName": "Deframer",
-  "version": "2.1.0",
-  "description": "Turn a published Framer site you own into a TypeScript project (Next.js, TanStack Start, Astro, React Router, Vite or Nuxt) or static HTML with Deframer, then bring it into your repository.",
+  "version": "2.5.0",
+  "description": "Find original Framer Marketplace templates, convert Framer sites to code, or open the Framer to Framer beta for an editable project.",
   "author": {
     "name": "Deframer",
     "url": "https://deframer.co"
@@ -19,8 +19,13 @@
     "static-html",
     "typescript",
     "website-export",
-    "migration"
+    "framer-templates",
+    "framer-to-framer"
   ],
   "icon": "./assets/icon.png",
-  "repository": "https://github.com/Designify101/deframer-claude-plugin"
+  "repository": "https://github.com/Designify101/deframer-claude-plugin",
+  "documentationUrl": "https://deframer.co/docs",
+  "supportUrl": "https://deframer.co/contact",
+  "privacyPolicyUrl": "https://deframer.co/privacy",
+  "termsOfServiceUrl": "https://deframer.co/terms"
 }
