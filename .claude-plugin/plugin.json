@@ -1,7 +1,7 @@
 {
   "name": "deframer",
   "displayName": "Deframer",
-  "version": "2.5.3",
+  "version": "2.5.4",
   "description": "Find original Framer Marketplace templates, convert Framer sites to code, or open the Framer to Framer beta for an editable project.",
   "author": {
     "name": "Deframer",

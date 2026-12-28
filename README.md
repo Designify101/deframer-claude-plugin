@@ -3,8 +3,8 @@
 Turn a published Framer site you own into a TypeScript project from a conversation with Claude. Ask
 "convert my Framer site to Next.js" (or "help me move off Framer") and Claude checks the site,
 converts it with Deframer (deframer.co) and follows the conversion, then gives you a live preview
-and the project page, where you compare it with the original and download it. In Claude Code,
-you can also ask Claude to set up the download in a new folder.
+and the project page, where you compare it with the original. Ask Claude for a private
+download link and save the ZIP to a folder you choose.
 
 Frameworks: Next.js, React (Vite), TanStack Start, Astro, React Router and Nuxt, or Static HTML
 (the built pages, ready to upload). Assets can stay on Framer's CDN or be downloaded into the
@@ -49,8 +49,8 @@ The plugin adds Deframer's MCP server (`https://deframer.co/mcp`). The first tim
 - `/deframer:templates [query]` browses templates, for example `/deframer:templates portfolio`.
 - `/deframer:convert <site-url> [next|vite|start|astro|react-router|nuxt|html] [cdn|project]`
 - `/deframer:rebuild [published-url]` gives you the dashboard link.
-- `/deframer:download [job-id-or-zip-path] [folder]` gets your download and can help you
-  set it up in a new folder.
+- `/deframer:download [job-id]` gives you a private link to an unlocked project. It works
+  once within five minutes. Ask again for a new link if it expires.
 
 ## Credits and payment
 
