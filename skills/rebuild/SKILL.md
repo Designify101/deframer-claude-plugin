@@ -1,11 +1,13 @@
 ---
+name: rebuild
 description: Open the Framer to Framer beta for an editable copy of a published site
 argument-hint: "[published-url]"
 ---
 
 Follow the deframer skill for an editable Framer project. Use $0 only if it is a published URL.
 
-This command explicitly requests the beta. Without a URL, call the tool with `{}`.
+For an explicit request to rebuild without a URL, call the tool with `{}`.
+For template recommendations, use `find_framer_templates` instead.
 
 - Use only public Framer sites the user owns or has permission to rebuild. A published URL
   (framer.website, framer.app or custom domain) is the live site. A `framer.com/projects/…`
