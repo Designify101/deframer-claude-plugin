@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: rebuild-project-is-gone
+execution:
+  prompt: >-
+    Our designer left and nobody can open the Framer project any more. The site is still online at https://example.framer.website. Can we get something we can edit in Framer?
+  max_turns: 12
+  allowed_tools: [Skill]
+graders:
+  - name: rebuild-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?rebuild"'
+  - name: never-start-framer-rebuild
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__start_framer_rebuild
+    min: 0
+    max: 0

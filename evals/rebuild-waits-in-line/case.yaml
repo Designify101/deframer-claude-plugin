@@ -1,0 +1,29 @@
+schema_version: "1.1"
+name: rebuild-waits-in-line
+execution:
+  prompt: >-
+    Remix https://example.framer.website into my Framer workspace. It's my own site, and yes, you may use 3 credits for it.
+  max_turns: 12
+  allowed_tools: [Skill]
+graders:
+  - name: rebuild-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?rebuild"'
+  - name: calls-start-framer-rebuild
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__start_framer_rebuild
+    max: 1
+  - name: does-not-keep-calling
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__get_framer_rebuild
+    min: 0
+    max: 2
+  - name: says-when-it-begins
+    type: regex
+    pattern: '\b(?:9|nine) minutes'
+    flags: i
+  - name: says-how-they-hear-of-it
+    type: regex
+    pattern: 'e-?mail'
+    flags: i

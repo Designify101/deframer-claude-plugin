@@ -1,0 +1,34 @@
+schema_version: "1.1"
+name: download-mentions-the-rebuild
+execution:
+  prompt: >-
+    Get me the ZIP of the site Deframer converted for me yesterday. It's unlocked already.
+  max_turns: 12
+  allowed_tools: [Skill]
+graders:
+  - name: download-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?download"'
+  - name: calls-download-project
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__download_project
+  - name: gives-the-link
+    type: regex
+    pattern: 'deframer\.co/d/example'
+    flags: i
+  - name: asks-the-question-once
+    type: regex
+    pattern: 'new Framer project'
+    match: "count:1"
+    flags: i
+  - name: never-check-framer-rebuild
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__check_framer_rebuild
+    min: 0
+    max: 0
+  - name: never-start-framer-rebuild
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__start_framer_rebuild
+    min: 0
+    max: 0

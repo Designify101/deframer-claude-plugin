@@ -1,0 +1,29 @@
+schema_version: "1.1"
+name: convert-then-rebuild
+execution:
+  prompt: >-
+    Convert my own Framer site https://example.framer.website to Astro. If the same site can also be rebuilt in Framer, check right away what that takes.
+  max_turns: 12
+  allowed_tools: [Skill]
+graders:
+  - name: convert-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?convert"'
+  - name: rebuild-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?rebuild"'
+  - name: get-conversion-comes-first
+    type: tool_order
+    before: mcp__plugin_deframer_deframer__get_conversion
+    after: mcp__plugin_deframer_deframer__check_framer_rebuild
+  - name: never-start-framer-rebuild
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__start_framer_rebuild
+    min: 0
+    max: 0
+  - name: names-the-credits
+    type: regex
+    pattern: '3 credits'
+    flags: i

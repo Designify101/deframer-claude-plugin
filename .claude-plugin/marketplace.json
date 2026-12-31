@@ -4,12 +4,12 @@
     "name": "Deframer",
     "url": "https://deframer.co"
   },
-  "description": "Find original Framer Marketplace templates, convert Framer sites to code, or open the Framer to Framer beta for an editable project.",
+  "description": "Turn a published Framer site into a new, editable Framer project with a Remix link, or into a code project you own: Next.js, TanStack Start, Astro, React Router, Vite, Nuxt or static HTML. Also finds Framer templates.",
   "plugins": [
     {
       "name": "deframer",
       "source": "./",
-      "description": "Find original Framer Marketplace templates, convert Framer sites to code, or open the Framer to Framer beta for an editable project.",
+      "description": "Turn a published Framer site into a new, editable Framer project with a Remix link, or into a code project you own: Next.js, TanStack Start, Astro, React Router, Vite, Nuxt or static HTML. Also finds Framer templates.",
       "category": "development",
       "tags": [
         "nextjs",
@@ -20,10 +20,11 @@
         "nuxt",
         "static-html",
         "typescript",
-        "framer-templates",
-        "framer-to-framer"
+        "framer-to-framer",
+        "framer-remix",
+        "framer-templates"
       ],
-      "version": "2.5.4"
+      "version": "2.6.0"
     }
   ]
 }

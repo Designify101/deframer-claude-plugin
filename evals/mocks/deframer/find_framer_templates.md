@@ -1,0 +1,1 @@
+{"total": 1, "templates": [{"name": "Halvor", "kind": "Photography", "author": "Example Studio", "marketplaceUrl": "https://www.framer.com/marketplace/templates/halvor/", "previewUrl": "https://halvor.framer.website/"}]}

@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: download-the-zip
+execution:
+  prompt: >-
+    Get me the ZIP of the site Deframer converted for me yesterday.
+  max_turns: 12
+  allowed_tools: [Skill]
+graders:
+  - name: download-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?download"'

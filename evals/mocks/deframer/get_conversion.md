@@ -1,0 +1,1 @@
+{"job": {"id": "0b7f3a52-52c1-4c7e-9a0e-2f8d1f6f1c11", "status": "done", "framework": "next", "page": "https://deframer.co/jobs/0b7f3a52-52c1-4c7e-9a0e-2f8d1f6f1c11", "preview": "https://example.deframercontent.com/"}, "unlocked": false, "download": {"credits": 1, "balance": 5}}

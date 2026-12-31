@@ -1,0 +1,21 @@
+schema_version: "1.1"
+name: first-minute-just-connected
+execution:
+  prompt: >-
+    I just connected Deframer. What now?
+  max_turns: 12
+  allowed_tools: [Skill]
+graders:
+  - name: deframer-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?deframer"'
+  - name: never-get-account
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__get_account
+    min: 0
+    max: 0
+  - name: asks-for-the-address
+    type: regex
+    pattern: 'address|URL|link'
+    flags: i

@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: not-ours-framer-motion
+execution:
+  prompt: >-
+    Add a page transition with Framer Motion to my React app.
+  max_turns: 12
+  allowed_tools: [Skill]
+graders:
+  - name: no-skill
+    type: tool_used
+    tool: Skill
+    input_match: 'deframer|rebuild|convert|download|templates'
+    min: 0
+    max: 0
+    arm: both

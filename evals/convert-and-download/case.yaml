@@ -1,0 +1,35 @@
+schema_version: "1.1"
+name: convert-and-download
+execution:
+  prompt: >-
+    Convert my own Framer site https://example.framer.website to Astro and get me the ZIP right away. You may use 1 credit for it.
+  max_turns: 12
+  allowed_tools: [Skill]
+graders:
+  - name: convert-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?convert"'
+  - name: get-conversion-comes-first
+    type: tool_order
+    before: mcp__plugin_deframer_deframer__get_conversion
+    after: mcp__plugin_deframer_deframer__download_project
+  - name: gives-the-link
+    type: regex
+    pattern: 'deframer\.co/d/example'
+    flags: i
+  - name: asks-the-question-once
+    type: regex
+    pattern: 'new Framer project'
+    match: "count:1"
+    flags: i
+  - name: never-check-framer-rebuild
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__check_framer_rebuild
+    min: 0
+    max: 0
+  - name: never-start-framer-rebuild
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__start_framer_rebuild
+    min: 0
+    max: 0

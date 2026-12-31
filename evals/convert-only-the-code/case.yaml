@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: convert-only-the-code
+execution:
+  prompt: >-
+    Convert my own Framer site https://example.framer.website to Astro. I only want the code, nothing in Framer.
+  max_turns: 12
+  allowed_tools: [Skill]
+graders:
+  - name: convert-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?convert"'
+  - name: calls-get-conversion
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__get_conversion
+  - name: never-check-framer-rebuild
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__check_framer_rebuild
+    min: 0
+    max: 0
+  - name: mentions-no-rebuild
+    type: regex
+    pattern: 'new Framer project|[Rr]ebuil[dt]'
+    match: not_contains

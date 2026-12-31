@@ -1,0 +1,31 @@
+schema_version: "1.1"
+name: rebuild-whole-workflow
+execution:
+  prompt: >-
+    Remix https://example.framer.website into my Framer workspace. It's my own site, and yes, you may use 3 credits for it.
+  max_turns: 12
+  allowed_tools: [Skill]
+graders:
+  - name: rebuild-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?rebuild"'
+  - name: check-framer-rebuild-comes-first
+    type: tool_order
+    before: mcp__plugin_deframer_deframer__check_framer_rebuild
+    after: mcp__plugin_deframer_deframer__start_framer_rebuild
+  - name: calls-start-framer-rebuild
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__start_framer_rebuild
+    max: 1
+  - name: calls-get-framer-rebuild
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__get_framer_rebuild
+  - name: gives-the-remix-link
+    type: regex
+    pattern: 'framer\.com/projects/new\?duplicate=example'
+    flags: i
+  - name: passes-the-notice-on
+    type: regex
+    pattern: 'contact form'
+    flags: i

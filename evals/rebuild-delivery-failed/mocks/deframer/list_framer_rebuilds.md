@@ -1,0 +1,1 @@
+{"rebuilds": [{"id": "ft_0123456789abcdef0123456789abcdef01234567", "site": "example.framer.website", "url": "https://example.framer.website/", "status": "failed", "createdAt": "2026-12-30T10:00:00Z"}]}

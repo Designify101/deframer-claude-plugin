@@ -1,0 +1,28 @@
+schema_version: "1.1"
+name: unclear-what-can-i-do
+execution:
+  prompt: >-
+    What can I do with my Framer site? It's https://example.framer.website
+  max_turns: 12
+  allowed_tools: [Skill]
+graders:
+  - name: deframer-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?deframer"'
+  - name: calls-check-site
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__check_site
+  - name: calls-check-framer-rebuild
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__check_framer_rebuild
+  - name: never-start-conversion
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__start_conversion
+    min: 0
+    max: 0
+  - name: never-start-framer-rebuild
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__start_framer_rebuild
+    min: 0
+    max: 0

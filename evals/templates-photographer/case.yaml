@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: templates-photographer
+execution:
+  prompt: >-
+    Show me three Framer templates for a photographer.
+  max_turns: 12
+  allowed_tools: [Skill]
+graders:
+  - name: templates-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?templates"'
+  - name: calls-find-framer-templates
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__find_framer_templates

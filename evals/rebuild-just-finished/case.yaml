@@ -1,0 +1,24 @@
+schema_version: "1.1"
+name: rebuild-just-finished
+execution:
+  prompt: >-
+    Remix https://example.framer.website into my Framer workspace. It's my own site.
+  max_turns: 12
+  allowed_tools: [Skill]
+graders:
+  - name: rebuild-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?rebuild"'
+  - name: calls-get-framer-rebuild
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__get_framer_rebuild
+  - name: never-start-framer-rebuild
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__start_framer_rebuild
+    min: 0
+    max: 0
+  - name: gives-the-remix-link
+    type: regex
+    pattern: 'framer\.com/projects/new\?duplicate=example'
+    flags: i

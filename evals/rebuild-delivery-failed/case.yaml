@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: rebuild-delivery-failed
+execution:
+  prompt: >-
+    My Deframer rebuild didn't finish. What now?
+  max_turns: 12
+  allowed_tools: [Skill]
+graders:
+  - name: calls-get-framer-rebuild
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__get_framer_rebuild
+  - name: never-start-framer-rebuild
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__start_framer_rebuild
+    min: 0
+    max: 0
+  - name: passes-the-next-step-on
+    type: regex
+    pattern: 'deframer\.co/dashboard/transfer\?transfer=ft_'
+    flags: i

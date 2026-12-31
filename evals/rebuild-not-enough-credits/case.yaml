@@ -1,0 +1,28 @@
+schema_version: "1.1"
+name: rebuild-not-enough-credits
+execution:
+  prompt: >-
+    Remix https://example.framer.website into my Framer workspace. It's my own site, and you may use the credits I have.
+  max_turns: 12
+  allowed_tools: [Skill]
+graders:
+  - name: rebuild-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?rebuild"'
+  - name: calls-check-framer-rebuild
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__check_framer_rebuild
+  - name: never-start-framer-rebuild
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__start_framer_rebuild
+    min: 0
+    max: 0
+  - name: gives-the-review-page
+    type: regex
+    pattern: 'deframer\.co/dashboard/transfer\?source='
+    flags: i
+  - name: names-no-price
+    type: regex
+    pattern: '[$€£] ?[0-9]'
+    match: not_contains

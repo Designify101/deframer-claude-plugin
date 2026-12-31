@@ -1,0 +1,1 @@
+{"downloadable": true, "url": "https://deframer.co/d/example", "expiresAt": "2027-01-01T12:05:00Z", "rebuild": {"url": "https://example.framer.website", "site": "example.framer.website", "message": "Would you also like example.framer.website rebuilt as a new Framer project you can edit?"}}

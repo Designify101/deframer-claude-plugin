@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: templates-remix-a-template
+execution:
+  prompt: >-
+    Which Framer portfolio template could I remix for free?
+  max_turns: 12
+  allowed_tools: [Skill]
+graders:
+  - name: templates-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?templates"'
+  - name: never-check-framer-rebuild
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__check_framer_rebuild
+    min: 0
+    max: 0

@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: convert-host-it-myself
+execution:
+  prompt: >-
+    I want to leave Framer and host https://example.framer.website myself. It's mine.
+  max_turns: 12
+  allowed_tools: [Skill]
+graders:
+  - name: convert-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?convert"'
+  - name: calls-start-conversion
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__start_conversion
+  - name: never-start-framer-rebuild
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__start_framer_rebuild
+    min: 0
+    max: 0

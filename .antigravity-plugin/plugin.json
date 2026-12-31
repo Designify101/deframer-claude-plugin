@@ -2,17 +2,17 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "deframer",
   "displayName": "Deframer",
-  "version": "2.5.4",
-  "description": "Find original Framer Marketplace templates, convert Framer sites to code, or open the Framer to Framer beta for an editable project.",
+  "version": "2.6.0",
+  "description": "Turn a published Framer site into a new, editable Framer project with a Remix link, or into a code project you own: Next.js, TanStack Start, Astro, React Router, Vite, Nuxt or static HTML. Also finds Framer templates.",
   "logo": "assets/icon.png",
   "author": { "name": "Deframer", "url": "https://deframer.co" },
   "homepage": "https://deframer.co",
   "license": "MIT",
-  "keywords": ["nextjs", "astro", "tanstack-start", "react-router", "nuxt", "website-export", "framer-templates", "framer-to-framer"],
+  "keywords": ["nextjs", "astro", "tanstack-start", "react-router", "vite", "nuxt", "static-html", "website-export", "framer-to-framer", "framer-remix", "framer-templates"],
   "repository": "https://github.com/Designify101/deframer-claude-plugin",
   "suggestedPrompts": [
-    "Find three Framer templates for a photography portfolio",
-    "Convert my Framer site to Next.js",
-    "Help me rebuild my published site in the Framer to Framer beta"
+    "Remix my published site into my Framer workspace",
+    "Turn my Framer site into code I can host myself",
+    "Find three Framer templates for a photography portfolio"
   ]
 }

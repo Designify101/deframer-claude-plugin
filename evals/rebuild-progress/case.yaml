@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: rebuild-progress
+execution:
+  prompt: >-
+    How is my Deframer rebuild going, and where is the Remix link?
+  max_turns: 12
+  allowed_tools: [Skill]
+graders:
+  - name: rebuild-skill
+    type: tool_used
+    tool: Skill
+    input_match: '"skill"\s*:\s*"(?:[\w-]+:)?rebuild"'
+  - name: calls-list-framer-rebuilds
+    type: tool_used
+    tool: mcp__plugin_deframer_deframer__list_framer_rebuilds
